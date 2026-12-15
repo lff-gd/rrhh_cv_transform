@@ -1,0 +1,309 @@
+# =====================================================================
+# Reglas de extracción y formato de salida (modo local, sin IA)
+#
+# Este fichero se puede copiar y modificar. Pásalo con --reglas mis_reglas.yaml:
+# solo hace falta incluir las claves que cambien; el resto se toma de aquí.
+# Las listas que pongas en tu fichero SUSTITUYEN a las de este.
+#
+# Títulos de sección: se comparan sin tildes, sin mayúsculas y sin ":" final.
+# Un título que empieza por "re:" es una expresión regular (sobre el texto ya
+# normalizado, sin tildes y en minúsculas).
+# =====================================================================
+
+secciones:
+  perfil:
+    titulos:
+      - Perfil
+      - Perfil profesional
+      - Sobre mí
+      - Acerca de mí
+      - Resumen
+      - Resumen profesional
+      - Extracto
+      - Objetivo profesional
+      - Presentación
+      - Profile
+      - Summary
+      - About me
+      - Professional summary
+
+  experiencia:
+    titulos:
+      - "re:experiencia( (profesional|laboral))?( (detallada|completa|relevante))?"
+      - Historial laboral
+      - Trayectoria profesional
+      - Experience
+      - Work experience
+      - Professional experience
+      - Employment history
+    # Títulos de menor prioridad. Si una experiencia de estas secciones
+    # coincide en empresa y fechas con otra de mayor prioridad, se descarta
+    # (típico de CVs con "experiencia resumida" + "experiencia detallada").
+    titulos_baja_prioridad:
+      - "re:experiencia( (profesional|laboral))? (resumida|resumen)"
+      - Resumen de experiencia
+
+  formacion:
+    titulos:
+      - Formación
+      - Formación académica
+      - Educación
+      - Educación y formación
+      - Estudios
+      - Titulación
+      - Titulaciones
+      - Formación reglada
+      - Education
+      - Academic background
+
+  cursos:
+    titulos:
+      - Cursos
+      - Formación complementaria
+      - Formación adicional
+      - Certificaciones
+      - Certificados
+      - Cursos y certificaciones
+      - Licencias y certificaciones
+      - Courses
+      - Certifications
+
+  idiomas:
+    titulos:
+      - Idiomas
+      - Competencias de idiomas
+      - Competencias lingüísticas
+      - Languages
+
+  competencias:
+    titulos:
+      - Competencias
+      - Competencias técnicas
+      - Conocimientos
+      - Conocimientos técnicos
+      - Habilidades
+      - Habilidades técnicas
+      - Aptitudes
+      - Skills
+      - Hard skills
+      - Soft skills
+      - Tecnologías
+      - Herramientas
+      - Informática
+
+  # Secciones que se reconocen (para que su contenido no se mezcle con otra
+  # sección) pero que no se vuelcan al formato HI. Quedan en
+  # "secciones_no_usadas" del JSON para revisarlas.
+  ignorar:
+    titulos:
+      - Proyectos
+      - Proyectos destacados
+      - Proyectos personales
+      - Publicaciones
+      - Voluntariado
+      - Intereses
+      - Aficiones
+      - Hobbies
+      - Referencias
+      - Premios
+      - Logros
+      - Datos personales
+      - Contacto
+      - Projects
+      - Interests
+      - References
+
+# Un párrafo corto con letra claramente mayor que el texto normal se
+# considera título de sección aunque no esté en las listas de arriba.
+titulo_desconocido:
+  diferencia_tamano_minima: 1.0   # puntos por encima del tamaño del cuerpo
+  max_palabras: 6
+
+cabecera:
+  # Países que se usan para reconocer "Ciudad, País" en la cabecera.
+  paises:
+    - España
+    - Spain
+    - Portugal
+    - Francia
+    - Italia
+    - Alemania
+    - Reino Unido
+    - Irlanda
+    - Países Bajos
+    - Bélgica
+    - Suiza
+    - Andorra
+    - Estados Unidos
+    - México
+    - Argentina
+    - Colombia
+    - Chile
+    - Perú
+    - Venezuela
+    - Ecuador
+    - Uruguay
+    - Paraguay
+    - Bolivia
+    - Cuba
+    - República Dominicana
+    - Costa Rica
+    - Brasil
+    - Marruecos
+
+experiencia:
+  # Separadores entre campos en líneas tipo "Puesto | fechas | Empresa".
+  separadores_campo: ["|", " · ", " • "]
+  # Expresiones regulares que se aplican al texto de la empresa para separar
+  # información adicional. Grupos con nombre admitidos: empresa, cliente,
+  # ciudad, pais, proyecto.
+  patrones_empresa:
+    - "^(?P<empresa>.+?)\\s*[,(-]\\s*cliente\\s*:?\\s*(?P<cliente>[^)]+)\\)?$"
+    - "^(?:pr[aá]cticas|beca|becario)[^,]*?\\s+en\\s+(?P<empresa>.+)$"
+    - "^(?P<empresa>.+?)\\s*\\(\\s*(?P<ciudad>[^,()]+?)\\s*,\\s*(?P<pais>[^()]+?)\\s*\\)$"
+  # Ordenar de la más reciente a la más antigua.
+  ordenar_por_fecha: true
+  # Unir entradas consecutivas de la misma empresa y puesto (p. ej. etapas).
+  unir_misma_empresa_y_puesto: true
+  # Si una experiencia no tiene ubicación, usar la del candidato.
+  # Desactivado por defecto: la ciudad del candidato no tiene por qué ser
+  # la de la empresa.
+  ubicacion_del_candidato: false
+
+formacion:
+  separadores_campo: [" – ", " — ", " - ", "|"]
+  # Palabras que indican que una línea es un título oficial.
+  palabras_titulo_oficial:
+    - grado
+    - licenciatura
+    - licenciado
+    - diplomatura
+    - diplomado
+    - ingeniería
+    - ingeniero
+    - máster
+    - master
+    - doctorado
+    - doctor
+    - bachillerato
+    - ciclo formativo
+    - técnico superior
+    - técnico en
+    - formación profesional
+    - "fp "
+    - bachelor
+    - degree
+    - phd
+  # Palabras que indican que una línea es un curso o certificación.
+  palabras_curso:
+    - curso
+    - certificado
+    - certificación
+    - certified
+    - certificate
+    - certification
+    - bootcamp
+    - taller
+    - seminario
+    - jornada
+    - webinar
+    - udemy
+    - coursera
+    - edx
+    - linkedin learning
+    - platzi
+    - domestika
+  # Prefijos que se eliminan del nombre de un curso.
+  prefijos_curso:
+    - "re:curso( online| presencial)?\\s*:"
+    - "re:certificaci[oó]n\\s*:"
+    - "re:certificado\\s*:"
+
+idiomas:
+  nombres:
+    - Español
+    - Castellano
+    - Inglés
+    - Francés
+    - Alemán
+    - Italiano
+    - Portugués
+    - Catalán
+    - Gallego
+    - Euskera
+    - Valenciano
+    - Chino
+    - Japonés
+    - Ruso
+    - Árabe
+    - Neerlandés
+    - Sueco
+    - Polaco
+    - Rumano
+    - English
+    - Spanish
+    - French
+    - German
+  # Equivalencias de nivel al Marco Común Europeo (A1 … C2).
+  niveles:
+    nativo: C2
+    lengua materna: C2
+    materna: C2
+    native: C2
+    bilingüe: C2
+    bilingue: C2
+    bilingual: C2
+    experto: C2
+    proficiency: C2
+    avanzado: C1
+    alto: C1
+    fluido: C1
+    advanced: C1
+    fluent: C1
+    first: B2
+    intermedio alto: B2
+    medio alto: B2
+    upper intermediate: B2
+    intermedio: B1
+    medio: B1
+    intermediate: B1
+    básico: A2
+    basico: A2
+    bajo: A1
+    elemental: A2
+    basic: A2
+    beginner: A1
+  # Nombre con el que aparece el idioma en el documento final.
+  renombrar:
+    Castellano: Español
+    English: Inglés
+    Spanish: Español
+    French: Francés
+    German: Alemán
+
+competencias:
+  # Máximo de líneas de skills en el documento final (0 = sin límite).
+  maximo: 0
+
+nombre:
+  # "iniciales" (anonimizado, p. ej. L.F.F) o "completo".
+  mostrar: iniciales
+  # Partículas que no cuentan para las iniciales.
+  particulas: [de, del, la, las, los, y, da, das, do, dos, van, von, der, e]
+
+# ---------------------------------------------------------------------
+# Formato del documento de salida (Plantilla HI)
+# ---------------------------------------------------------------------
+salida:
+  plantilla: resources/docs/Plantilla HI.docx
+  color: "385623"
+  tamano_titulo: 14
+  tamano_skills: 11
+  puesto_en_mayusculas: true
+  titulos:
+    experiencia: "EXPERIENCIA LABORAL:"
+    formacion: "EDUCACION Y FORMACION:"
+    idiomas: "COMPETENCIAS DE IDIOMAS:"
+    competencias: "SKILLS:"
+  tabla_idiomas:
+    columnas: ["Comprensión", "Expresión Oral", "Expresión Escrita"]

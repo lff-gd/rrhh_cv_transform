@@ -1,0 +1,45 @@
+# ------------------------------------------------------------
+# Datos sensibles: CVs y documentos de candidatos
+# Nunca deben subirse al repositorio.
+# ------------------------------------------------------------
+resources/docs/
+
+# Salidas generadas por la aplicación (CVs transformados)
+output/
+salida/
+
+# Ficheros temporales de Office (~$documento.docx)
+~$*
+
+# ------------------------------------------------------------
+# Secretos y configuración local
+# ------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.key
+secrets.*
+
+# ------------------------------------------------------------
+# Python
+# ------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ------------------------------------------------------------
+# IDE / sistema
+# ------------------------------------------------------------
+.vscode/
+.idea/
+.claude/settings.local.json
+Thumbs.db
+desktop.ini
+.DS_Store
