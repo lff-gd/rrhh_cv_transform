@@ -1,0 +1,4 @@
+# Nombre del Doc Kapito sin la plantilla y sin Abrir/PDF/Descargar en el Conversor (21/12/2026).
+tests/test_app.py::test_conversor_formulario_vista_y_generar
+tests/test_app.py::test_ventana_extrae_y_genera
+tests/test_espacios.py

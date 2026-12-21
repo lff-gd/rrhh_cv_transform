@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Kapito · bocetos de marca</title>
+<style>
+  :root {
+    --tinta: #123B4F; --hielo-50: #EAF7FC; --hielo-200: #BFE7F6; --hielo-400: #8FD3EE;
+    --hielo-600: #4FAED6; --foca: #8796A1; --app: #1E1E1E; --app-2: #2B2B2B; --texto: #E6E6E6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px; background: #141414; color: var(--texto);
+         font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  h2 { margin: 40px 0 12px; font-size: 18px; color: var(--hielo-200); }
+  p.nota { margin: 4px 0 0; color: #A8A8A8; max-width: 860px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; }
+  .tarjeta { background: var(--app-2); border-radius: 10px; padding: 16px; }
+  .tarjeta.clara { background: #FFFFFF; }
+  .pie { margin-top: 8px; font-size: 13px; color: #A8A8A8; text-align: center; }
+  .muestra { width: 132px; }
+  .muestra div { height: 64px; border-radius: 8px; border: 1px solid #00000040; }
+  .muestra b { display: block; margin-top: 6px; font-size: 13px; }
+  .muestra code { font-size: 12px; color: #A8A8A8; }
+  .ventana { width: 860px; border-radius: 8px; overflow: hidden; border: 1px solid #000; background: var(--app); }
+  .titulo { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 0 0 12px; font-size: 14px; }
+  .titulo img { width: 20px; height: 20px; }
+  .titulo .botones { margin-left: auto; display: flex; height: 100%; }
+  .titulo .botones span { width: 46px; display: grid; place-items: center; font-size: 15px; }
+  .menu { display: flex; gap: 18px; padding: 4px 12px; background: var(--app); color: var(--texto); font-size: 14px; }
+  .cuerpo { display: flex; gap: 6px; padding: 6px; height: 96px; }
+  .bloque { flex: 1; background: var(--app-2); border-radius: 4px; }
+  .bloque i { display: block; padding: 4px 8px; font-style: normal; font-weight: 600; font-size: 13px;
+              background: #3A3A3A; border-radius: 4px 4px 0 0; }
+  .etiqueta { float: right; margin: -26px 8px 0 0; padding: 1px 8px; border-radius: 3px; font-size: 12px;
+              background: #E8A33D; color: #000; }
+  .opcion { margin-bottom: 18px; }
+  .opcion b { display: block; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+  <h1>Kapito · bocetos de marca</h1>
+  <p class="nota">Mascota: una foca redonda con gafas que «analiza» los CVs. Color: azul hielo.
+    Son bocetos originales en SVG (<code>resources/branding/</code>); una vez elegidos se
+    convierten en el icono del .exe, de la ventana y de la barra de tareas.</p>
+
+  <h2>1 · Paleta azul hielo</h2>
+  <div class="fila">
+    <div class="muestra"><div style="background:#EAF7FC"></div><b>Hielo 50</b><code>#EAF7FC</code></div>
+    <div class="muestra"><div style="background:#BFE7F6"></div><b>Hielo 200</b><code>#BFE7F6</code></div>
+    <div class="muestra"><div style="background:#8FD3EE"></div><b>Hielo 400 · principal</b><code>#8FD3EE</code></div>
+    <div class="muestra"><div style="background:#4FAED6"></div><b>Hielo 600 · acentos</b><code>#4FAED6</code></div>
+    <div class="muestra"><div style="background:#123B4F"></div><b>Tinta · contornos</b><code>#123B4F</code></div>
+    <div class="muestra"><div style="background:#8796A1"></div><b>Foca</b><code>#8796A1</code></div>
+    <div class="muestra"><div style="background:#E8A33D"></div><b>Staging (se mantiene)</b><code>#E8A33D</code></div>
+  </div>
+
+  <h2>2 · Icono de la app</h2>
+  <div class="fila">
+    <div class="tarjeta"><img src="kapito_icono.svg" width="192" height="192" alt="Icono"><div class="pie">192 px</div></div>
+    <div class="tarjeta"><img src="kapito_icono.svg" width="64" height="64" alt=""><div class="pie">64</div></div>
+    <div class="tarjeta"><img src="kapito_icono.svg" width="48" height="48" alt=""><div class="pie">48</div></div>
+    <div class="tarjeta"><img src="kapito_icono.svg" width="32" height="32" alt=""><div class="pie">32</div></div>
+    <div class="tarjeta"><img src="kapito_icono.svg" width="24" height="24" alt=""><div class="pie">24</div></div>
+    <div class="tarjeta"><img src="kapito_icono.svg" width="16" height="16" alt=""><div class="pie">16</div></div>
+  </div>
+  <p class="nota">Placa de esquinas redondeadas con contorno grueso, como pediste al estilo Rockstar,
+    pero con diseño propio. La cara se reconoce también a 16–32 px, el tamaño de la barra de tareas.</p>
+
+  <h2>3 · La foca «analizando tu CV»</h2>
+  <div class="fila">
+    <div class="tarjeta"><img src="kapito_foca.svg" width="420" alt="Foca con gafas"></div>
+  </div>
+  <p class="nota">Versión completa para «Acerca de», la pantalla de inicio o mensajes vacíos
+    («Arrastra aquí tus CVs»). Bola redonda, aletas juntas y reflejo en las gafas.</p>
+
+  <h2>4 · Logotipo</h2>
+  <div class="fila">
+    <div class="tarjeta clara"><img src="kapito_logotipo.svg" width="560" alt="Logotipo Kapito"></div>
+  </div>
+
+  <h2>5 · Barra de título: tres opciones</h2>
+  <div class="opcion">
+    <b>A · Hielo claro (texto oscuro)</b>
+    <div class="ventana">
+      <div class="titulo" style="background:#8FD3EE;color:#123B4F"><img src="kapito_icono.svg" alt="">Kapito 0.0.1 (staging)
+        <div class="botones"><span>—</span><span>☐</span><span>✕</span></div></div>
+      <div class="menu"><span>Archivo</span><span>Configuración</span><span>Ver</span><span>Ayuda</span></div>
+      <div class="cuerpo"><div class="bloque"><i>Espacios</i></div><div class="bloque"><i>Documento original</i></div><div class="bloque"><i>Datos extraídos</i></div></div>
+    </div>
+  </div>
+  <div class="opcion">
+    <b>B · Hielo profundo (texto blanco)</b>
+    <div class="ventana">
+      <div class="titulo" style="background:#2F86B0;color:#FFFFFF"><img src="kapito_icono.svg" alt="">Kapito 0.0.1 (staging)
+        <div class="botones"><span>—</span><span>☐</span><span>✕</span></div></div>
+      <div class="menu"><span>Archivo</span><span>Configuración</span><span>Ver</span><span>Ayuda</span></div>
+      <div class="cuerpo"><div class="bloque"><i>Espacios</i></div><div class="bloque"><i>Documento original</i></div><div class="bloque"><i>Datos extraídos</i></div></div>
+    </div>
+  </div>
+  <div class="opcion">
+    <b>C · Tinta oscura con texto hielo (la más sobria)</b>
+    <div class="ventana">
+      <div class="titulo" style="background:#123B4F;color:#BFE7F6"><img src="kapito_icono.svg" alt="">Kapito 0.0.1 (staging)
+        <div class="botones"><span>—</span><span>☐</span><span>✕</span></div></div>
+      <div class="menu"><span>Archivo</span><span>Configuración</span><span>Ver</span><span>Ayuda</span></div>
+      <div class="cuerpo"><div class="bloque"><i>Espacios</i></div><div class="bloque"><i>Documento original</i></div><div class="bloque"><i>Datos extraídos</i></div></div>
+    </div>
+  </div>
+</body>
+</html>

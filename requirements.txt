@@ -1,4 +1,8 @@
 python-docx>=1.1
 pymupdf>=1.24
 PyYAML>=6.0
+PySide6>=6.7
+pywin32>=306; sys_platform == "win32"   # vista previa fiel de los Word (Microsoft Word -> PDF)
+psutil>=5.9   # cerrar el Word oculto propio si queda abierto al salir
 pytest>=8
+pyinstaller>=6.10

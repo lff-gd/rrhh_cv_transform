@@ -25,6 +25,7 @@ class Tarea:
 class Experiencia:
     empresa: str = ""
     puesto: str = ""
+    descripcion: str = ""   # aclaración de la empresa («Grupo de 12 empresas: servicios jurídicos…»)
     inicio: str = ""        # "MM/AAAA" o "AAAA"
     fin: str = ""           # "MM/AAAA", "AAAA", "Actualidad" o vacío
     ciudad: str = ""
@@ -75,6 +76,8 @@ class CV:
     contacto: Contacto = field(default_factory=Contacto)
     perfil: list[str] = field(default_factory=list)
     experiencia: list[Experiencia] = field(default_factory=list)
+    # Proyectos: misma forma que una experiencia (empresa = nombre del proyecto, puesto = rol)
+    proyectos: list[Experiencia] = field(default_factory=list)
     formacion: list[Formacion] = field(default_factory=list)
     cursos: list[Curso] = field(default_factory=list)
     idiomas: list[Idioma] = field(default_factory=list)
@@ -96,14 +99,19 @@ class CV:
 
         cv = build(cls, data)
         cv.contacto = build(Contacto, data.get("contacto") or {})
-        cv.experiencia = []
-        for e in data.get("experiencia", []):
-            exp = build(Experiencia, e)
-            exp.tareas = [
-                Tarea(texto=t) if isinstance(t, str) else build(Tarea, t)
-                for t in e.get("tareas", [])
-            ]
-            cv.experiencia.append(exp)
+        def experiencias(lista):
+            resultado = []
+            for e in lista:
+                exp = build(Experiencia, e)
+                exp.tareas = [
+                    Tarea(texto=t) if isinstance(t, str) else build(Tarea, t)
+                    for t in e.get("tareas", [])
+                ]
+                resultado.append(exp)
+            return resultado
+
+        cv.experiencia = experiencias(data.get("experiencia", []))
+        cv.proyectos = experiencias(data.get("proyectos", []))
         cv.formacion = [build(Formacion, f) for f in data.get("formacion", [])]
         cv.cursos = [build(Curso, c) for c in data.get("cursos", [])]
         cv.idiomas = [build(Idioma, i) for i in data.get("idiomas", [])]

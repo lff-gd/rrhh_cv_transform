@@ -8,6 +8,9 @@ resources/docs/
 output/
 salida/
 
+# Ejecutables generados por tools/build.py
+exe/
+
 # Ficheros temporales de Office (~$documento.docx)
 ~$*
 
@@ -43,3 +46,6 @@ dist/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Resultado del lanzador de tests (tools/pruebas.py)
+output.txt

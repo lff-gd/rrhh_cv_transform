@@ -11,7 +11,10 @@
 # =====================================================================
 
 secciones:
+  # «palabras_clave»: un título corto (en negrita, más grande, en mayúsculas o con «:») que
+  # contenga una de ellas también es de esa sección (p. ej. «Mi experiencia en QA»).
   perfil:
+    palabras_clave: [perfil, sobre mi, acerca de mi, resumen, extracto, profile, summary, about me]
     titulos:
       - Perfil
       - Perfil profesional
@@ -20,6 +23,7 @@ secciones:
       - Resumen
       - Resumen profesional
       - Extracto
+      - Acerca de
       - Objetivo profesional
       - Presentación
       - Profile
@@ -28,6 +32,7 @@ secciones:
       - Professional summary
 
   experiencia:
+    palabras_clave: [experiencia, trayectoria, historial laboral, experience, employment]
     titulos:
       - "re:experiencia( (profesional|laboral))?( (detallada|completa|relevante))?"
       - Historial laboral
@@ -44,6 +49,7 @@ secciones:
       - Resumen de experiencia
 
   formacion:
+    palabras_clave: [formacion academica, educacion, estudios, titulacion, education, academic]
     titulos:
       - Formación
       - Formación académica
@@ -57,6 +63,7 @@ secciones:
       - Academic background
 
   cursos:
+    palabras_clave: [cursos, certificaciones, certificados, formacion complementaria, courses, certifications]
     titulos:
       - Cursos
       - Formación complementaria
@@ -69,6 +76,7 @@ secciones:
       - Certifications
 
   idiomas:
+    palabras_clave: [idiomas, lenguas, languages]
     titulos:
       - Idiomas
       - Competencias de idiomas
@@ -76,6 +84,8 @@ secciones:
       - Languages
 
   competencias:
+    palabras_clave: [competencias, habilidades, conocimientos, aptitudes, skills, tecnologias, herramientas,
+                     stack]
     titulos:
       - Competencias
       - Competencias técnicas
@@ -89,17 +99,32 @@ secciones:
       - Soft skills
       - Tecnologías
       - Herramientas
+      - Aptitudes principales
+      - Top Skills
       - Informática
+
+  proyectos:
+    palabras_clave: [proyectos, projects, portfolio, portafolio]
+    titulos:
+      - Proyectos
+      - Proyectos destacados
+      - Proyectos personales
+      - Proyectos relevantes
+      - Projects
+      - Personal projects
 
   # Secciones que se reconocen (para que su contenido no se mezcle con otra
   # sección) pero que no se vuelcan al formato HI. Quedan en
   # "secciones_no_usadas" del JSON para revisarlas.
   ignorar:
     titulos:
-      - Proyectos
-      - Proyectos destacados
-      - Proyectos personales
       - Publicaciones
+      - Publications
+      - Contactar
+      - Contact
+      - Honors-Awards
+      - Honores y premios
+      - Reconocimientos y premios
       - Voluntariado
       - Intereses
       - Aficiones
@@ -109,7 +134,6 @@ secciones:
       - Logros
       - Datos personales
       - Contacto
-      - Projects
       - Interests
       - References
 
@@ -150,6 +174,32 @@ cabecera:
     - Costa Rica
     - Brasil
     - Marruecos
+  # Ciudades que se reconocen aunque vayan solas («Madrid», «Ubicación: Sevilla»…), con su país.
+  ciudades:
+    España: [Madrid, Barcelona, Valencia, Sevilla, Zaragoza, Málaga, Murcia, Palma, Bilbao, Alicante,
+             Córdoba, Valladolid, Vigo, Gijón, "A Coruña", "La Coruña", Vitoria, Granada, Elche, Oviedo,
+             Badalona, Cartagena, Terrassa, Jerez, Sabadell, Móstoles, "Alcalá de Henares", Pamplona,
+             Almería, Fuenlabrada, Leganés, "San Sebastián", Donostia, Santander, Burgos, Castellón,
+             Albacete, Getafe, Alcorcón, Logroño, Badajoz, Salamanca, Huelva, Marbella, Lleida, Tarragona,
+             León, Cádiz, Jaén, Ourense, Girona, Lugo, Cáceres, Guadalajara, Toledo, Pontevedra, Palencia,
+             Ciudad Real, Zamora, Ávila, Cuenca, Huesca, Segovia, Soria, Teruel, "Las Palmas",
+             "Santa Cruz de Tenerife", Tenerife, "Las Rozas", Pozuelo, Alcobendas, "Tres Cantos",
+             "Sant Cugat", Ceuta, Melilla, Santiago de Compostela]
+    Portugal: [Lisboa, Oporto, Porto]
+    Francia: [París, Paris]
+    Reino Unido: [Londres, London]
+    México: [Ciudad de México, CDMX, Guadalajara de México, Monterrey]
+    Argentina: [Buenos Aires]
+    Colombia: [Bogotá, Medellín]
+    Chile: [Santiago de Chile]
+    Perú: [Lima]
+
+# PDF exportados de LinkedIn: se reconocen por estas señales (si suman al menos «minimo») y se
+# leen con su estructura (empresa con varios puestos, «Centro / Titulación · (fechas)»…).
+linkedin:
+  minimo: 3
+  titulos: [contactar, contact, aptitudes principales, top skills, extracto, summary, certifications,
+            honors-awards, honores y premios, languages]
 
 experiencia:
   # Separadores entre campos en líneas tipo "Puesto | fechas | Empresa".
@@ -157,6 +207,9 @@ experiencia:
   # Expresiones regulares que se aplican al texto de la empresa para separar
   # información adicional. Grupos con nombre admitidos: empresa, cliente,
   # ciudad, pais, proyecto.
+  # Palabras con las que se reconoce una línea de empresa (para «Puesto  fechas» / «Empresa | …»).
+  palabras_empresa: [grupo, group, "s.a", "s.l", "s.l.u", sociedad, consultora, consulting, inc, ltd, "gmbh",
+                     corporación, corporation, holding, fundación, universidad, ayuntamiento, ministerio]
   patrones_empresa:
     - "^(?P<empresa>.+?)\\s*[,(-]\\s*cliente\\s*:?\\s*(?P<cliente>[^)]+)\\)?$"
     - "^(?:pr[aá]cticas|beca|becario)[^,]*?\\s+en\\s+(?P<empresa>.+)$"
@@ -245,7 +298,15 @@ idiomas:
     - French
     - German
   # Equivalencias de nivel al Marco Común Europeo (A1 … C2).
+  # Palabra del CV → nivel MCER estimado. En el Word sale «B2 (Alto)» en azul (estimado); una palabra
+  # que no está aquí sale tal cual en rojo («Profesional»); un nivel MCER directo, en negro.
   niveles:
+    # (los de LinkedIn)
+    native or bilingual: C2
+    full professional: C1
+    professional working: B2
+    limited working: B1
+    elementary: A2
     nativo: C2
     lengua materna: C2
     materna: C2
@@ -256,7 +317,7 @@ idiomas:
     experto: C2
     proficiency: C2
     avanzado: C1
-    alto: C1
+    alto: B2
     fluido: C1
     advanced: C1
     fluent: C1
@@ -296,14 +357,24 @@ nombre:
 # ---------------------------------------------------------------------
 salida:
   plantilla: resources/docs/Plantilla HI.docx
+  # Orden de las secciones del documento final; las que no estén, no salen.
+  # Posibles: perfil, experiencia, proyectos, formacion, idiomas, competencias.
+  secciones: [perfil, experiencia, proyectos, formacion, idiomas, competencias]
   color: "385623"
   tamano_titulo: 14
   tamano_skills: 11
   puesto_en_mayusculas: true
   titulos:
+    perfil: "PERFIL PROFESIONAL:"
     experiencia: "EXPERIENCIA LABORAL:"
+    proyectos: "PROYECTOS:"
     formacion: "EDUCACION Y FORMACION:"
     idiomas: "COMPETENCIAS DE IDIOMAS:"
     competencias: "SKILLS:"
   tabla_idiomas:
+    # Texto de la primera celda de la cabecera (la columna de los idiomas).
+    cabecera_idioma: ""
+    # Columnas de niveles y el dato de cada una (comprension, expresion_oral,
+    # expresion_escrita). Quitar una columna la quita de la tabla.
     columnas: ["Comprensión", "Expresión Oral", "Expresión Escrita"]
+    campos: [comprension, expresion_oral, expresion_escrita]

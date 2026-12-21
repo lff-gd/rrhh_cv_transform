@@ -115,3 +115,23 @@ def cv_pdf(tmp_path: Path) -> Path:
 @pytest.fixture
 def hoy() -> dt.date:
     return HOY
+
+
+def poner_fecha_entrada(ruta: Path, fecha: dt.datetime) -> None:
+    """Cambia la fecha de creación de un fichero (la «fecha de entrada» de Kapito). Solo Windows."""
+    import ctypes
+    import os
+    from ctypes import wintypes
+
+    marca = int((fecha.timestamp() + 11644473600) * 10**7)
+    tiempo = wintypes.FILETIME(marca & 0xFFFFFFFF, marca >> 32)
+    k32 = ctypes.windll.kernel32
+    k32.CreateFileW.restype = wintypes.HANDLE
+    k32.CreateFileW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, ctypes.c_void_p,
+                                wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
+    asa = k32.CreateFileW(str(ruta), 0x100, 0, None, 3, 0x80, None)   # FILE_WRITE_ATTRIBUTES, OPEN_EXISTING
+    try:
+        assert k32.SetFileTime(asa, ctypes.byref(tiempo), None, None)
+    finally:
+        k32.CloseHandle(asa)
+    os.utime(ruta, (fecha.timestamp(), fecha.timestamp()))

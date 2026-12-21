@@ -26,11 +26,21 @@ def reglas_por_defecto() -> dict[str, Any]:
     return yaml.safe_load(texto)
 
 
-def cargar_reglas(ruta: str | Path | None = None) -> dict[str, Any]:
+def leer_fichero_reglas(ruta: str | Path) -> dict[str, Any]:
+    extra = yaml.safe_load(Path(ruta).read_text(encoding="utf-8")) or {}
+    if not isinstance(extra, dict):
+        raise ValueError(f"El fichero de reglas {ruta} no tiene formato de diccionario YAML.")
+    return extra
+
+
+def fusionar(base: dict[str, Any], extra: dict[str, Any]) -> dict[str, Any]:
+    return _fusionar(base, extra)
+
+
+def cargar_reglas(*rutas: str | Path | None) -> dict[str, Any]:
+    """Reglas por defecto con los ficheros indicados encima, en orden (los vacíos se saltan)."""
     reglas = reglas_por_defecto()
-    if ruta:
-        extra = yaml.safe_load(Path(ruta).read_text(encoding="utf-8")) or {}
-        if not isinstance(extra, dict):
-            raise ValueError(f"El fichero de reglas {ruta} no tiene formato de diccionario YAML.")
-        reglas = _fusionar(reglas, extra)
+    for ruta in rutas:
+        if ruta:
+            reglas = _fusionar(reglas, leer_fichero_reglas(ruta))
     return reglas
