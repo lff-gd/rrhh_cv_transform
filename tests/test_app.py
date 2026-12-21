@@ -562,10 +562,9 @@ def test_lectura_estados_con_iconos_e_informe(qapp, config, cv_docx, monkeypatch
     assert not item.icon(1).isNull() and item.text(1) == ""
     assert ventana._texto_estado(doc.ruta).startswith("Revisar")     # el CV de prueba tiene avisos
     # Sin Plantilla HI configurada (ni junto a la app), un documento correcto lleva un aviso.
-    monkeypatch.setattr("kapito.config.buscar_plantilla", lambda: "")
-    config.plantilla = ""
+    config.plantilla = ""                                # sin plantilla: no es un aviso (no hay de base)
     doc.estado = Estado.LISTO
-    assert ventana._texto_estado(doc.ruta).startswith("Aviso:")
+    assert ventana._texto_estado(doc.ruta).startswith("Listo")
     config.plantilla = str(cv_docx)                      # cualquier fichero existente
     assert ventana._texto_estado(doc.ruta).startswith("Listo")
     # Generado, pero el Word se ha borrado: se ha roto el vínculo.

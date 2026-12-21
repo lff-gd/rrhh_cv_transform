@@ -164,7 +164,7 @@ def main() -> int:
 
     tam = exe.stat().st_size / 1_048_576
     print(f"\nEjecutable: {exe}  ({tam:.0f} MB)")
-    print("Copia «Plantilla HI.docx» junto al .exe, o elígela en Configuración → Plantilla HI.")
+    print("Sin plantilla de base: cada usuario añade las suyas en Plantillas y elige la que usar.")
     return 0
 
 

@@ -22,17 +22,6 @@ def carpeta_app() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
-def buscar_plantilla() -> str:
-    for candidata in (
-        carpeta_app() / NOMBRE_PLANTILLA,
-        carpeta_app() / "resources" / "docs" / NOMBRE_PLANTILLA,
-        Path.cwd() / "resources" / "docs" / NOMBRE_PLANTILLA,
-    ):
-        if candidata.exists():
-            return str(candidata)
-    return ""
-
-
 def carpeta_documentos() -> Path:
     docs = QStandardPaths.writableLocation(QStandardPaths.StandardLocation.DocumentsLocation)
     return Path(docs or Path.home()) / "Kapito"
@@ -49,8 +38,10 @@ class Configuracion:
     # Plantilla HI (.docx)
     @property
     def plantilla(self) -> str:
+        # Solo la que elija el usuario (no hay plantilla de base): sin ella, el Word sale sin
+        # cabecera ni logos.
         valor = self._leer("plantilla")
-        return valor if valor and Path(valor).exists() else buscar_plantilla()
+        return valor if valor and Path(valor).exists() else ""
 
     @plantilla.setter
     def plantilla(self, ruta: str) -> None:

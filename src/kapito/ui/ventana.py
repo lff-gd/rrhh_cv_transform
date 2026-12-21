@@ -284,12 +284,7 @@ class VentanaPrincipal(QMainWindow):
             f"QLabel {{ background:{fondo}; color:{texto}; padding:1px 8px; border-radius:3px; }}")
         self.statusBar().addPermanentWidget(self.etiqueta_version)
         self._actualizar_papelera()
-        if not self.config.plantilla:
-            self.statusBar().showMessage(
-                "No hay Plantilla HI configurada: el Word se generará sin cabecera ni logos "
-                "(Configuración → Plantilla HI…).")
-        else:
-            self.statusBar().showMessage("Listo. Añade o arrastra documentos al Espacio de Lectura.")
+        self.statusBar().showMessage("Listo. Añade o arrastra documentos al Espacio de Lectura.")
 
     def _crear_menu_edicion(self) -> None:
         """Atajos del Espacio de Lectura (actúan con el foco en él; aquí se ven y se pueden pulsar)."""
@@ -426,10 +421,7 @@ class VentanaPrincipal(QMainWindow):
                     f"en {doc.salida.parent})")
         if doc.estado in (Estado.LISTO, Estado.GENERADO):
             plantilla = self.config.plantilla
-            if not plantilla:
-                return ("Aviso: falta configurar la Plantilla HI (Configuración → Plantilla HI…); "
-                        "el Word saldría sin cabecera ni logos")
-            if not Path(plantilla).is_file():
+            if plantilla and not Path(plantilla).is_file():
                 return f"Aviso: no se encuentra la Plantilla HI configurada ({plantilla})"
         if doc.estado == Estado.REVISAR:
             avisos = doc.cv.avisos if doc.cv else []
